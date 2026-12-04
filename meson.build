@@ -10,7 +10,15 @@ if host_machine.system() != 'linux'
   error('Meson build is supported exclusively on Linux.')
 endif
 
-mod_inc = include_directories('meta', '../ass-sdk/include')
+fs = import('fs')
+if fs.is_dir('../ass-sdk/include')
+  sdk_inc_path = '../ass-sdk/include'
+elif fs.is_dir('../installs/ass-sdk/include')
+  sdk_inc_path = '../installs/ass-sdk/include'
+else
+  sdk_inc_path = '../prebuilts/ass-sdk/include'
+endif
+mod_inc = include_directories('meta', sdk_inc_path)
 
 shared_library(
   'mod_skel_source',
