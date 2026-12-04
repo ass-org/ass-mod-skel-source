@@ -1,0 +1,53 @@
+name: build-linux
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Debug
+  VERBOSE: "1"
+  PROJECT: mod-skel-source
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: checkout ass
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/ass
+          path: ass
+
+      - name: Install distro packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y meson pkg-config
+
+      - name: doctor
+        working-directory: ass
+        run: python3 ./manage.py doctor "$PROJECT" --profile=ci
+
+      - name: setup
+        working-directory: ass
+        run: python3 ./manage.py setup "$PROJECT" --profile=ci
+
+      - name: configure
+        working-directory: ass
+        run: python3 ./manage.py configure "$PROJECT" --profile=ci
+
+      - name: make
+        working-directory: ass
+        run: python3 ./manage.py make "$PROJECT" --profile=ci
+
+      - name: install
+        working-directory: ass
+        run: python3 ./manage.py install "$PROJECT" --profile=ci

@@ -1,0 +1,56 @@
+name: build-windows
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Debug
+  VERBOSE: "1"
+  PROJECT: mod-skel-source
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: checkout ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: checkout ass
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/ass
+          path: ass
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: doctor
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py doctor "$PROJECT" --profile=ci --skip-build-checks
+
+      - name: setup
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py setup "$PROJECT" --profile=ci
+
+      - name: configure
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py configure "$PROJECT" --profile=ci
+
+      - name: make
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py make "$PROJECT" --profile=ci
+
+      - name: install
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py install "$PROJECT" --profile=ci
