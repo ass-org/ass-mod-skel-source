@@ -40,13 +40,9 @@ jobs:
         working-directory: ass
         run: python3 ./manage.py setup "$PROJECT" --profile=ci
 
-      - name: configure
+      - name: build
         working-directory: ass
-        run: python3 ./manage.py configure "$PROJECT" --profile=ci
-
-      - name: make
-        working-directory: ass
-        run: python3 ./manage.py make "$PROJECT" --profile=ci
+        run: python3 ./manage.py build "$PROJECT" --profile=ci
 
       - name: install
         working-directory: ass
