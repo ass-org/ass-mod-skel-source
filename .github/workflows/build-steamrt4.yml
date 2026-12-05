@@ -1,0 +1,50 @@
+name: build-steamrt4
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Debug
+  VERBOSE: "1"
+  PROJECT: mod-skel-source
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk:latest
+    steps:
+      - name: checkout ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: checkout ass
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/ass
+          path: ass
+
+      - name: doctor
+        working-directory: ass
+        run: python3 ./manage.py doctor "$PROJECT" --profile=ci
+
+      - name: setup
+        working-directory: ass
+        run: python3 ./manage.py setup "$PROJECT" --profile=ci
+
+      - name: configure
+        working-directory: ass
+        run: python3 ./manage.py configure "$PROJECT" --profile=ci
+
+      - name: make
+        working-directory: ass
+        run: python3 ./manage.py make "$PROJECT" --profile=ci
+
+      - name: install
+        working-directory: ass
+        run: python3 ./manage.py install "$PROJECT" --profile=ci
