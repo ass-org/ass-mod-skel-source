@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   BUILD_TYPE: Debug
   VERBOSE: "1"
@@ -46,3 +49,25 @@ jobs:
       - name: install
         working-directory: ass
         run: python3 ./manage.py install "$PROJECT" --profile=ci
+
+      - name: bundle
+        if: ${{ !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
+        working-directory: ass
+        run: python3 ./manage.py bundle "$PROJECT" --profile=ci | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+
+      - name: upload artifact
+        if: ${{ !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: artifacts/${{ env.ARTIFACT }}
+          compression-level: 0
+          retention-days: ${{ env.BUILD_TYPE == 'RelWithDebInfo' && 90 || 5 }}
+
+      - name: publish release / prerelease
+        if: ${{ github.ref_type == 'tag' && !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
+        uses: softprops/action-gh-release@v3
+        with:
+          files: artifacts/${{ env.ARTIFACT }}
+          prerelease: ${{ contains(github.ref_name, '-rc') }}
+          generate_release_notes: true
