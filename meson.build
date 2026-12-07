@@ -50,7 +50,6 @@ foreach cand : [
   endif
 endforeach
 
-ass_sdk_lib = cc.find_library('ass-sdk', dirs: sdk_lib_dirs, required: true)
 ass_engine_stub = cc.find_library('ass-engine', dirs: sdk_lib_dirs, required: true)
 ass_ui_stub = cc.find_library('ass-ui', dirs: sdk_lib_dirs, required: true)
 
@@ -69,7 +68,7 @@ shared_library(
   'mod_skel_source',
   ['src/mod_main.c'],
   include_directories: mod_inc,
-  dependencies: [sdl3_dep, ass_sdk_lib, ass_engine_stub, ass_ui_stub],
+  dependencies: [sdl3_dep, ass_engine_stub, ass_ui_stub],
   gnu_symbol_visibility: 'hidden',
   install: true,
   install_dir: get_option('libdir') / 'ass' / 'mods' / 'ass-mod-skel-source' / host_arch_dir,
