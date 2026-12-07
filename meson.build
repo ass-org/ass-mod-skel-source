@@ -31,16 +31,16 @@ sdl3_dep = dependency('sdl3', required: true)
 
 if fs.is_dir('../ass-sdk/include')
   sdk_inc_path = '../ass-sdk/include'
-elif fs.is_dir('../installs/ass-sdk/include')
-  sdk_inc_path = '../installs/ass-sdk/include'
+elif fs.is_dir('../install/ass-sdk/include')
+  sdk_inc_path = '../install/ass-sdk/include'
 else
-  sdk_inc_path = '../prebuilts/ass-sdk/include'
+  sdk_inc_path = '../prebuilt/ass-sdk/include'
 endif
 
 sdk_lib_dirs = []
 foreach cand : [
-  meson.current_source_dir() / '..' / 'installs' / 'ass-sdk' / 'lib',
-  meson.current_source_dir() / '..' / 'prebuilts' / 'ass-sdk' / 'lib',
+  meson.current_source_dir() / '..' / 'install' / 'ass-sdk' / 'lib',
+  meson.current_source_dir() / '..' / 'prebuilt' / 'ass-sdk' / 'lib',
   meson.current_source_dir() / '..' / 'ass-sdk' / 'build-lin' / 'Debug',
   meson.current_source_dir() / '..' / 'ass-sdk' / 'build-lin' / 'RelWithDebInfo',
   get_option('prefix') / get_option('libdir') / 'ass' / 'sdk',
