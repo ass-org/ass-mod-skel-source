@@ -35,10 +35,9 @@ ASS_MOD_API uint32_t ass_mod_init(ecs_world_t* world, ecs_entity_t mod_entity, c
     (void)world;
     (void)mod_entity;
     app_warn(
-        "[mod_skel_source] %s (ver=%s, sdk=%s, dir=%s)",
+        "[mod_skel_source] %s (ver=%s, dir=%s)",
         _("Skeleton source mod initialized"),
         ASS_VERSION_STRING,
-        ass_sdk_version(),
         (mod_dir && mod_dir[0]) ? mod_dir : "(none)"
     );
     return ASS_MOD_SUCCESS;
