@@ -5,8 +5,8 @@
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Release|x64">
-      <Configuration>Release</Configuration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
@@ -24,27 +24,21 @@
     <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <AssRootDir>$(ProjectDir)..\..\ass</AssRootDir>
     <AssSdkDir>$(ProjectDir)..\..\ass-sdk</AssSdkDir>
-    <Sdl3Dir>$(AssRootDir)\external\win64\SDL3</Sdl3Dir>
-    <XYZDir>$(ProjectDir)..\external\win64\XYZ</XYZDir>
     <OutDir>$(ProjectDir)..\build-win\out\$(Configuration)\</OutDir>
     <IntDir>$(ProjectDir)..\build-win\obj\$(Configuration)\$(ProjectName)\</IntDir>
     <TargetName>mod_skel_source</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <PreBuildEvent>
-      <Command>powershell.exe -ExecutionPolicy Bypass -File "$(ProjectDir)..\scripts\generate-version.ps1" -TargetPath "$(ProjectDir)..\meta\mod_version.h"</Command>
-    </PreBuildEvent>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>false</SDLCheck>
@@ -52,7 +46,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -60,27 +54,17 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(AssSdkDir)\build-win\out\$(Configuration)\ass-engine.lib;$(AssSdkDir)\build-win\out\$(Configuration)\ass-ui.lib;$(Sdl3Dir)\lib\x64\SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\..\install\ass-sdk\lib;$(ProjectDir)..\..\prebuilt\ass-sdk\lib;$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>
-        set "ASS_BIN=$(AssRootDir)\build-win\bin\$(Platform)\$(Configuration)"
-        if exist "%ASS_BIN%" (
-          if not exist "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)" mkdir "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)"
-          copy /Y "$(TargetPath)" "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)\"
-          copy /Y "$(ProjectDir)..\meta\mod_skel_source.json" "%ASS_BIN%\data\mods\mod_skel_source\"
-          if exist "$(XYZDir)\bin\*.dll" copy /Y "$(XYZDir)\bin\*.dll" "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)\"
-          if exist "$(ProjectDir)..\external\data\*" xcopy /Y /I /S /D "$(ProjectDir)..\external\data\*" "%ASS_BIN%\data\mods\mod_skel_source\data\"
-        )
-      </Command>
+      <Command>if "%ASS_IN_MANAGE_BUILD%"=="" if exist "$(ProjectDir)..\..\ass\manage.py" python "$(ProjectDir)..\..\ass\manage.py" install mod-skel-source</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <PreBuildEvent>
-      <Command>powershell.exe -ExecutionPolicy Bypass -File "$(ProjectDir)..\scripts\generate-version.ps1" -TargetPath "$(ProjectDir)..\meta\mod_version.h"</Command>
-    </PreBuildEvent>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>false</SDLCheck>
@@ -88,7 +72,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -98,19 +82,11 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(AssSdkDir)\build-win\out\$(Configuration)\ass-engine.lib;$(AssSdkDir)\build-win\out\$(Configuration)\ass-ui.lib;$(Sdl3Dir)\lib\x64\SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\..\install\ass-sdk\lib;$(ProjectDir)..\..\prebuilt\ass-sdk\lib;$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>
-        set "ASS_BIN=$(AssRootDir)\build-win\bin\$(Platform)\$(Configuration)"
-        if exist "%ASS_BIN%" (
-          if not exist "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)" mkdir "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)"
-          copy /Y "$(TargetPath)" "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)\"
-          copy /Y "$(ProjectDir)..\meta\mod_skel_source.json" "%ASS_BIN%\data\mods\mod_skel_source\"
-          if exist "$(XYZDir)\bin\*.dll" copy /Y "$(XYZDir)\bin\*.dll" "%ASS_BIN%\data\mods\mod_skel_source\$(Platform)\"
-          if exist "$(ProjectDir)..\external\data\*" xcopy /Y /I /S /D "$(ProjectDir)..\external\data\*" "%ASS_BIN%\data\mods\mod_skel_source\data\"
-        )
-      </Command>
+      <Command>if "%ASS_IN_MANAGE_BUILD%"=="" if exist "$(ProjectDir)..\..\ass\manage.py" python "$(ProjectDir)..\..\ass\manage.py" install mod-skel-source</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

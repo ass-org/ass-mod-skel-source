@@ -68,7 +68,7 @@
 			outputPaths = ();
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\numask 022\nREPO_ROOT=\"${SRCROOT}/..\"\nif [ ! -d \"${REPO_ROOT}/../ass\" ]; then\n  exit 0\nfi\nASS_BUILD=\"${REPO_ROOT}/../ass/build-mac/build/${CONFIGURATION}\"\nOUT_DIR=\"${ASS_BUILD}/data/mods/mod_skel_source\"\nMOD_DYLIB=\"${BUILT_PRODUCTS_DIR}/mod_skel_source.dylib\"\nXYZ_LIB_DIR=\"${REPO_ROOT}/external/macos/XYZ/lib\"\nmkdir -p \"${OUT_DIR}\"\ncp -f \"${REPO_ROOT}/meta/mod_skel_source.json\" \"${OUT_DIR}/\"\nARCH_DIRS=\"\"\nfor a in $(lipo -archs \"${MOD_DYLIB}\"); do\n  case \"$a\" in\n    arm64)  ARCH_DIRS=\"${ARCH_DIRS} arm64\" ;;\n    x86_64) ARCH_DIRS=\"${ARCH_DIRS} x64\" ;;\n  esac\ndone\nfor ad in ${ARCH_DIRS}; do\n  mkdir -p \"${OUT_DIR}/${ad}\"\n  cp -f \"${MOD_DYLIB}\" \"${OUT_DIR}/${ad}/mod_skel_source.dylib\"\n  if [ -d \"${XYZ_LIB_DIR}\" ]; then\n    cp -af \"${XYZ_LIB_DIR}\"/lib*.dylib \"${OUT_DIR}/${ad}/\" 2>/dev/null || true\n  fi\n  codesign --force --sign - \"${OUT_DIR}/${ad}/mod_skel_source.dylib\" >/dev/null 2>&1 || true\ndone\nif [ -d \"${REPO_ROOT}/external/data\" ] && [ -n \"$(ls -A \"${REPO_ROOT}/external/data\" 2>/dev/null)\" ]; then\n  mkdir -p \"${OUT_DIR}/data\"\n  cp -a \"${REPO_ROOT}/external/data\"/. \"${OUT_DIR}/data/\"\nfi\n";
+			shellScript = "if [ -z \"${ASS_IN_MANAGE_BUILD:-}\" ] && [ -f \"${SRCROOT}/../../ass/manage.py\" ]; then\n  PATH=\"/opt/homebrew/bin:/usr/local/bin:${PATH}\" python3 \"${SRCROOT}/../../ass/manage.py\" install mod-skel-source\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 /* Begin PBXSourcesBuildPhase section */
@@ -97,7 +97,7 @@
 			}; name = Release; };
 		D20000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_PREFIX = lib;
 				HEADER_SEARCH_PATHS = (
 					"../../prebuilt/ass-sdl/include",
 					"../../install/ass-sdl/include",
@@ -126,7 +126,7 @@
 			}; name = Debug; };
 		R20000000000000000000003 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_PREFIX = lib;
 				HEADER_SEARCH_PATHS = (
 					"../../prebuilt/ass-sdl/include",
 					"../../install/ass-sdl/include",
