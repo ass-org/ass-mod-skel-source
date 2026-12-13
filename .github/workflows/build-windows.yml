@@ -40,7 +40,7 @@ jobs:
       - name: checkout ass
         uses: actions/checkout@v7
         with:
-          repository: ass-project/ass
+          repository: ass-org/ass
           path: ass
 
       - name: Add MSBuild to PATH

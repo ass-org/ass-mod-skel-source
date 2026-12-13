@@ -21,5 +21,5 @@
 #define ASS_MOD_NAME            "ASS Skeleton Source Mod"
 #define ASS_MOD_AUTHOR          "ASS Project"
 #define ASS_MOD_COPYRIGHT       "Copyright (C) 2026 PUT HERE A NAME AND EMAIL"
-#define ASS_MOD_URL             "https://github.com/ass-project/ass-mod-skel-source"
+#define ASS_MOD_URL             "https://ass-project.org/git/ass-mod-skel-source"
 #define ASS_MOD_LICENSE         "AGPL-3.0"
