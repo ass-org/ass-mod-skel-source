@@ -32,7 +32,7 @@ endif
 cc = meson.get_compiler('c')
 fs = import('fs')
 
-sdk_inc = include_directories('../ass-sdk/include/ass', '../ass-sdk/include/tx', '../ass-sdk/include/third_party')
+sdk_inc = include_directories('../ass-sdk/include')
 sdk_lib_dirs = [
   meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
   meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
