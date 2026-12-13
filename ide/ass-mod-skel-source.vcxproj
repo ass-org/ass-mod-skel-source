@@ -90,10 +90,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\mod_skel_source.c" />
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="..\src\mod_skel_source.rc" />
+    <ClCompile Include="..\src\mod_main.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

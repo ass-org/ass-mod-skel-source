@@ -9,7 +9,7 @@
 /* End PBXBuildFile section */
 /* Begin PBXFileReference section */
 		C30000000000000000000001 /* mod_skel_source.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = "mod_skel_source.dylib"; sourceTree = BUILT_PRODUCTS_DIR; };
-		B30000000000000000000001 /* mod_skel_source.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = mod_skel_source.c; path = "../src/mod_skel_source.c"; sourceTree = "<group>"; };
+		B30000000000000000000001 /* mod_skel_source.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = mod_skel_source.c; path = "../src/mod_main.c"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
 		F30000000000000000000001 /* Frameworks */ = {

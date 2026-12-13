@@ -11,7 +11,7 @@ Reference C11 template mod for **ASS (Advanced Streaming Software)**, implementi
 
 ## Quick Start
 
-From the parent directory of ass, that should also containt a directory named ass-mod-skel-source:
+From the parent directory of ass, that should also contain a directory named ass-mod-skel-source:
 ```sh
 # Windows
 .\ass\shell.cmd
@@ -26,7 +26,7 @@ You should have a bash shell with this prompt:
 (ass-shell) user@machine:~/workspace-dir$ 
 ```
 
-Then you can use auto-complete with `ass/maange.py <tab><tab>` and those examples:
+Then you can use auto-complete with `ass/manage.py <tab><tab>` and those examples:
 
 ```bash
 ass/manage.py setup mod-skel-source
