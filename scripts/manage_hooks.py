@@ -17,7 +17,7 @@
 from pathlib import Path
 
 from manage_lib.ass.mods import stage_mod_package
-from manage_lib.ass.shaders import stage_mod_shaders
+from manage_lib.ass.shaders import ensure_build_shader_compiler, stage_mod_shaders
 from manage_lib.builders.build_helpers import (
     build_output_dir,
     configure_native_project,
@@ -34,8 +34,8 @@ def do_doctor(context, proj, proj_dir: Path) -> None:
 
 
 def do_setup(context, proj, proj_dir: Path) -> None:
-    # Stage bundled third-party libs into <project>/external/ here if needed.
-    pass
+    if (proj_dir / "shaders").is_dir():
+        ensure_build_shader_compiler(context)
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:

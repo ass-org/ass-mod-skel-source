@@ -46,7 +46,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -72,7 +72,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>

@@ -15,9 +15,8 @@
  * Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
  */
 
-#include "utils.hlsl"
 
 // @shader samplers=0 uniform_buffers=0
 float4 main(float2 uv : TEXCOORD0) : SV_Target {
-    return float4(ass_hello_tint(uv.y), uv.x, 1.0, 1.0);
+    return float4(saturate(uv.y), uv.x, 1.0, 1.0);
 }
