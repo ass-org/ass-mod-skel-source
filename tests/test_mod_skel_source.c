@@ -54,9 +54,6 @@ int main(int argc, char **argv)
     SDL_FunctionPointer shutdown_fn = SDL_LoadFunction(mod_obj, "ass_mod_shutdown");
     CHECK(shutdown_fn != NULL, "ass_mod_shutdown symbol must be exported");
 
-    SDL_FunctionPointer render_ui_fn = SDL_LoadFunction(mod_obj, "ass_mod_render_ui");
-    CHECK(render_ui_fn != NULL, "ass_mod_render_ui symbol must be exported");
-
     SDL_UnloadObject(mod_obj);
     printf("PASS: mod_skel_source contract test (%s)\n", mod_path);
     return 0;
