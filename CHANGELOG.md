@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.5.4
+
+Make it more modder-friendly, will need real SDK to get better.
+
 ## v0.5.0
 
 First compilable thing, mostly advancd Hello World.

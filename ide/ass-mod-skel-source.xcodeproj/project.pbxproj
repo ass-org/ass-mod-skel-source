@@ -1,0 +1,169 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 54;
+	objects = {
+/* Begin PBXBuildFile section */
+		A30000000000000000000001 /* mod_skel_source.c in Sources */ = {isa = PBXBuildFile; fileRef = B30000000000000000000001 /* mod_skel_source.c */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		C30000000000000000000001 /* mod_skel_source.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = "mod_skel_source.dylib"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B30000000000000000000001 /* mod_skel_source.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = mod_skel_source.c; path = "../src/mod_skel_source.c"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		F30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		G10000000000000000000003 = {isa = PBXGroup; children = (G20000000000000000000003 /* Sources */, G30000000000000000000003 /* Products */); sourceTree = "<group>"; };
+		G20000000000000000000003 /* Sources */ = {isa = PBXGroup; children = (
+			B30000000000000000000001 /* mod_skel_source.c */,
+		); name = Sources; sourceTree = "<group>"; };
+		G30000000000000000000003 /* Products */ = {isa = PBXGroup; children = (C30000000000000000000001 /* mod_skel_source.dylib */,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		T30000000000000000000001 /* mod_skel_source */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L20000000000000000000003;
+			buildPhases = (H30000000000000000000001 /* Generate version */, S30000000000000000000001 /* Sources */, F30000000000000000000001 /* Frameworks */, H30000000000000000000002 /* Stage mod_skel_source */);
+			buildRules = (); dependencies = (); name = "mod_skel_source"; productName = "mod_skel_source";
+			productReference = C30000000000000000000001 /* mod_skel_source.dylib */; productType = "com.apple.product-type.library.dynamic";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		P30000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = L10000000000000000000003;
+			compatibilityVersion = "Xcode 14.0"; developmentRegion = en;
+			hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = G10000000000000000000003;
+			productRefGroup = G30000000000000000000003 /* Products */; projectDirPath = ""; projectRoot = "";
+			targets = (T30000000000000000000001 /* mod_skel_source */,);
+		};
+/* End PBXProject section */
+/* Begin PBXShellScriptBuildPhase section */
+		H30000000000000000000001 /* Generate version */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Generate version";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "true\n";
+		};
+		H30000000000000000000002 /* Stage mod_skel_source */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Stage mod_skel_source";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\numask 022\nREPO_ROOT=\"${SRCROOT}/..\"\nif [ ! -d \"${REPO_ROOT}/../ass\" ]; then\n  exit 0\nfi\nASS_BUILD=\"${REPO_ROOT}/../ass/build-mac/build/${CONFIGURATION}\"\nOUT_DIR=\"${ASS_BUILD}/data/mods/mod_skel_source\"\nMOD_DYLIB=\"${BUILT_PRODUCTS_DIR}/mod_skel_source.dylib\"\nXYZ_LIB_DIR=\"${REPO_ROOT}/external/macos/XYZ/lib\"\nmkdir -p \"${OUT_DIR}\"\ncp -f \"${REPO_ROOT}/meta/mod_skel_source.json\" \"${OUT_DIR}/\"\nARCH_DIRS=\"\"\nfor a in $(lipo -archs \"${MOD_DYLIB}\"); do\n  case \"$a\" in\n    arm64)  ARCH_DIRS=\"${ARCH_DIRS} arm64\" ;;\n    x86_64) ARCH_DIRS=\"${ARCH_DIRS} x64\" ;;\n  esac\ndone\nfor ad in ${ARCH_DIRS}; do\n  mkdir -p \"${OUT_DIR}/${ad}\"\n  cp -f \"${MOD_DYLIB}\" \"${OUT_DIR}/${ad}/mod_skel_source.dylib\"\n  if [ -d \"${XYZ_LIB_DIR}\" ]; then\n    cp -af \"${XYZ_LIB_DIR}\"/lib*.dylib \"${OUT_DIR}/${ad}/\" 2>/dev/null || true\n  fi\n  codesign --force --sign - \"${OUT_DIR}/${ad}/mod_skel_source.dylib\" >/dev/null 2>&1 || true\ndone\nif [ -d \"${REPO_ROOT}/external/data\" ] && [ -n \"$(ls -A \"${REPO_ROOT}/external/data\" 2>/dev/null)\" ]; then\n  mkdir -p \"${OUT_DIR}/data\"\n  cp -a \"${REPO_ROOT}/external/data\"/. \"${OUT_DIR}/data/\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		S30000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			A30000000000000000000001 /* mod_skel_source.c in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		D10000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				FRAMEWORK_SEARCH_PATHS = ("../../prebuilt/ass-sdl", "../../install/ass-sdl", "/Library/Frameworks");
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			}; name = Debug; };
+		R10000000000000000000003 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "arm64 x86_64";
+				FRAMEWORK_SEARCH_PATHS = ("../../prebuilt/ass-sdl", "../../install/ass-sdl", "/Library/Frameworks");
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+			}; name = Release; };
+		D20000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = "";
+				HEADER_SEARCH_PATHS = (
+					"../../prebuilt/ass-sdl/include",
+					"../../install/ass-sdl/include",
+					"$(SRCROOT)/../meta",
+					"$(SRCROOT)/../../ass-sdk/include/ass",
+					"$(SRCROOT)/../../ass-sdk/include/tx",
+					"$(SRCROOT)/../../ass-sdk/include/third_party",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/ass",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/tx",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/third_party",
+					"/Library/Frameworks/SDL3.framework/Headers",
+				);
+				OTHER_LDFLAGS = (
+					"-L$(SRCROOT)/../../install/ass-sdk/lib",
+					"-L$(SRCROOT)/../../prebuilt/ass-sdk/lib",
+					"-L$(SRCROOT)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
+					"-lass-engine",
+					"-lass-ui",
+					"-F/Library/Frameworks",
+					"-framework", "SDL3",
+					"-Wl,-rpath,@loader_path",
+					"-Wl,-rpath,@executable_path/lib",
+					"-Wl,-rpath,/Library/Frameworks",
+				);
+				PRODUCT_NAME = "mod_skel_source";
+			}; name = Debug; };
+		R20000000000000000000003 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = "";
+				HEADER_SEARCH_PATHS = (
+					"../../prebuilt/ass-sdl/include",
+					"../../install/ass-sdl/include",
+					"$(SRCROOT)/../meta",
+					"$(SRCROOT)/../../ass-sdk/include/ass",
+					"$(SRCROOT)/../../ass-sdk/include/tx",
+					"$(SRCROOT)/../../ass-sdk/include/third_party",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/ass",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/tx",
+					"$(SRCROOT)/../../prebuilt/ass-sdk/include/third_party",
+					"/Library/Frameworks/SDL3.framework/Headers",
+				);
+				OTHER_LDFLAGS = (
+					"-L$(SRCROOT)/../../install/ass-sdk/lib",
+					"-L$(SRCROOT)/../../prebuilt/ass-sdk/lib",
+					"-L$(SRCROOT)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
+					"-lass-engine",
+					"-lass-ui",
+					"-F/Library/Frameworks",
+					"-framework", "SDL3",
+					"-Wl,-rpath,@loader_path",
+					"-Wl,-rpath,@executable_path/lib",
+					"-Wl,-rpath,/Library/Frameworks",
+				);
+				PRODUCT_NAME = "mod_skel_source";
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		L10000000000000000000003 /* Build configuration list for PBXProject "ass-mod-skel-source" */ = {
+			isa = XCConfigurationList; buildConfigurations = (D10000000000000000000003 /* Debug */, R10000000000000000000003 /* Release */);
+			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+		L20000000000000000000003 /* Build configuration list for PBXNativeTarget "mod_skel_source" */ = {
+			isa = XCConfigurationList; buildConfigurations = (D20000000000000000000003 /* Debug */, R20000000000000000000003 /* Release */);
+			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P30000000000000000000001 /* Project object */;
+}

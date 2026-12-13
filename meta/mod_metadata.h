@@ -14,7 +14,7 @@
  * You should have received a copy of the Affero GNU General Public License along with ASS.
  * If not, see <https://www.gnu.org/licenses/>
  *
- * Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
+ * Copyright 2026 PUT HERE A NAME AND EMAIL
  */
 
 #define ASS_MOD_ID              "mod_skel_source"

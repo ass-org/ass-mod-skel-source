@@ -6,12 +6,18 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Build configuration"
+        type: choice
+        options: [ Debug, RelWithDebInfo ]
+        default: Debug
 
 permissions:
   contents: write
 
 env:
-  BUILD_TYPE: Debug
+  BUILD_TYPE: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type != '' && inputs.build_type || 'Debug' }}
   VERBOSE: "1"
   PROJECT: mod-skel-source
 
@@ -19,6 +25,13 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      - name: Resolve BUILD_TYPE for semver tags
+        if: ${{ github.ref_type == 'tag' }}
+        shell: bash
+        run: |
+          if [[ "${{ github.ref_name }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "BUILD_TYPE=RelWithDebInfo" >> "$GITHUB_ENV"
+          fi
       - name: checkout ${{ github.event.repository.name }}
         uses: actions/checkout@v7
         with:
@@ -27,7 +40,7 @@ jobs:
       - name: checkout ass
         uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/ass
+          repository: ass-project/ass
           path: ass
 
       - name: Add MSBuild to PATH
@@ -36,7 +49,7 @@ jobs:
       - name: doctor
         working-directory: ass
         shell: bash
-        run: python3 ./manage.py doctor "$PROJECT" --dist=portable --skip-build-checks
+        run: python3 ./manage.py doctor "$PROJECT"
 
       - name: setup
         working-directory: ass
@@ -48,22 +61,26 @@ jobs:
         shell: bash
         run: python3 ./manage.py build "$PROJECT" --dist=portable
 
+      - name: test
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py test "$PROJECT" --without-gpu
+
       - name: install
         working-directory: ass
         shell: bash
         run: python3 ./manage.py install "$PROJECT" --dist=portable
 
       - name: bundle
-        if: ${{ !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
         working-directory: ass
         shell: bash
         run: |
-          FMT_ARGS="--format dir"
-          if [ "${{ github.ref_type }}" = "tag" ]; then FMT_ARGS=""; fi
-          python3 ./manage.py bundle "$PROJECT" --dist=portable $FMT_ARGS | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+          FMT="dir"
+          if [ "${{ github.ref_type }}" = "tag" ]; then FMT="zip"; fi
+          python3 ./manage.py bundle "$PROJECT" --dist=portable --format="$FMT" --overwrite | grep "^ARTIFACT=" >> "$GITHUB_ENV"
 
       - name: upload artifact
-        if: ${{ !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
+        if: ${{ github.ref_type != 'tag' }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT }}
@@ -71,7 +88,7 @@ jobs:
           retention-days: ${{ env.BUILD_TYPE == 'RelWithDebInfo' && 90 || 5 }}
 
       - name: publish release / prerelease
-        if: ${{ github.ref_type == 'tag' && !startsWith(github.event.repository.name, 'ass-mod-skel-') }}
+        if: ${{ github.ref_type == 'tag' }}
         uses: softprops/action-gh-release@v3
         with:
           files: artifacts/${{ env.ARTIFACT }}

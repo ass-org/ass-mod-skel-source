@@ -1,0 +1,6 @@
+{
+  "name": "Skeleton Source",
+  "description": "Template custom source mod for ASS (Advanced Streaming Software)",
+  "author": "ASS Project Contributors",
+  "ui_modes": "setup"
+}

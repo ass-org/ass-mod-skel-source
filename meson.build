@@ -1,4 +1,3 @@
-# ASS Mod Skeleton Source - Meson Linux build
 # This file is part of ASS.
 #
 # ASS is free software: you can redistribute it and/or modify it under the terms of the Affero GNU
@@ -14,62 +13,100 @@
 #
 # Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
 
-project(
-  'ass-mod-skel-source',
-  ['c'],
-  version: files('VERSION'),
-  default_options: ['c_std=gnu11', 'warning_level=2'],
+# NOTE: Meson is used exclusively for Linux builds.
+# Windows builds use MSBuild / Visual Studio (build-win/ass-mod-skel-source.sln).
+# macOS builds use native Xcode project (build-mac/ass-mod-skel-source.xcodeproj).
+project('ass-mod-skel-source', 'c',
+  version : files('VERSION'),
+  default_options : [
+    'c_std=gnu11',
+    'warning_level=2',
+    'b_lundef=true',
+  ]
 )
 
 if host_machine.system() != 'linux'
   error('Meson build is supported exclusively on Linux.')
 endif
 
-fs = import('fs')
 cc = meson.get_compiler('c')
-sdl3_dep = dependency('sdl3', required: true)
+fs = import('fs')
 
-if fs.is_dir('../ass-sdk/include')
-  sdk_inc_path = '../ass-sdk/include'
-elif fs.is_dir('../install/ass-sdk/include')
-  sdk_inc_path = '../install/ass-sdk/include'
+sdk_root = get_option('ass_sdk_path')
+sdk_build_dir = get_option('ass_sdk_build_dir')
+ass_build_dir = get_option('ass_build_dir')
+if sdk_root == ''
+  sdk_inc = include_directories('../ass-sdk/include/ass', '../ass-sdk/include/tx', '../ass-sdk/include/third_party')
+  sdk_lib_dirs = [
+    meson.current_source_dir() / '../ass-sdk' / sdk_build_dir,
+    meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
+    meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
+    meson.current_source_dir() / '../install/ass-sdk/lib',
+    meson.current_source_dir() / '../prebuilt/ass-sdk/lib',
+  ]
 else
-  sdk_inc_path = '../prebuilt/ass-sdk/include'
+  sdk_inc = include_directories(sdk_root / 'include')
+  sdk_lib_dirs = [sdk_root / sdk_build_dir, sdk_root / 'lib']
 endif
 
-sdk_lib_dirs = []
-foreach cand : [
-  meson.current_source_dir() / '..' / 'install' / 'ass-sdk' / 'lib',
-  meson.current_source_dir() / '..' / 'prebuilt' / 'ass-sdk' / 'lib',
-  meson.current_source_dir() / '..' / 'ass-sdk' / 'build-lin' / 'Debug',
-  meson.current_source_dir() / '..' / 'ass-sdk' / 'build-lin' / 'RelWithDebInfo',
-  get_option('prefix') / get_option('libdir') / 'ass' / 'sdk',
-]
-  if fs.is_dir(cand)
-    sdk_lib_dirs += [cand]
-  endif
-endforeach
-
-ass_engine_stub = cc.find_library('ass-engine', dirs: sdk_lib_dirs, required: true)
-ass_ui_stub = cc.find_library('ass-ui', dirs: sdk_lib_dirs, required: true)
-
-mod_inc = include_directories('meta', sdk_inc_path)
-
-host_arch_dir = 'x64'
-if host_machine.cpu_family() == 'aarch64'
-  host_arch_dir = 'arm64'
-elif host_machine.cpu_family() == 'arm'
-  host_arch_dir = 'arm'
-elif host_machine.cpu_family() == 'x86'
-  host_arch_dir = 'x86'
+sdl3_dir = meson.current_source_dir() / '../ass-desktop/external/linux64/SDL3'
+if not get_option('use_system_sdl3') and fs.is_dir(sdl3_dir)
+  sdl3_dep = declare_dependency(
+    include_directories : include_directories('../ass-desktop/external/linux64/SDL3/include'),
+    dependencies : [cc.find_library('SDL3', dirs : [sdl3_dir / 'lib'], required : true)]
+  )
+else
+  sdl3_dep = dependency('sdl3', required : true)
 endif
 
-shared_library(
-  'mod_skel_source',
-  ['src/mod_main.c'],
-  include_directories: mod_inc,
-  dependencies: [sdl3_dep, ass_engine_stub, ass_ui_stub],
-  gnu_symbol_visibility: 'hidden',
-  install: true,
-  install_dir: get_option('libdir') / 'ass' / 'mods' / 'ass-mod-skel-source' / host_arch_dir,
+ass_sdk_dep = dependency('ass-sdk', required : false)
+if ass_sdk_dep.found()
+  sdk_deps = [ass_sdk_dep]
+else
+  ass_engine_stub = cc.find_library('ass-engine', dirs : sdk_lib_dirs, required : true)
+  ass_ui_stub = cc.find_library('ass-ui', dirs : sdk_lib_dirs, required : true)
+  sdk_deps = [ass_engine_stub, ass_ui_stub]
+endif
+
+# Optional bundled library template (built by manage.py setup mod-skel-source (scripts/manage_hooks.py)):
+# xyz_local_dir = meson.current_source_dir() / 'external/linux64/XYZ'
+# if not fs.is_file(xyz_local_dir / 'include/xyz.h')
+#   error('Missing bundled libXYZ in external/linux64/XYZ. Run: ../ass/manage.py setup mod-skel-source')
+# endif
+# xyz_lib = cc.find_library('XYZ', dirs : [xyz_local_dir / 'lib'], required : true)
+# xyz_dep = declare_dependency(
+#   include_directories : include_directories('external/linux64/XYZ/include'),
+#   dependencies : [xyz_lib],
+# )
+
+deps = sdk_deps + [sdl3_dep]
+c_args = []
+sources = files('src/mod_skel_source.c')
+
+mod_inc_dirs = [sdk_inc, include_directories('meta')]
+if fs.is_dir('include')
+  mod_inc_dirs += [include_directories('include')]
+endif
+
+mod_skel_source_lib = shared_library('mod_skel_source',
+  sources,
+  include_directories : mod_inc_dirs,
+  dependencies : deps,
+  c_args : c_args,
+  build_rpath : '$ORIGIN',
+  install_rpath : '$ORIGIN',
+  install : true,
+)
+
+test_mod_skel_source = executable('test_mod_skel_source',
+  'tests/test_mod_skel_source.c',
+  include_directories : mod_inc_dirs,
+  dependencies : [sdl3_dep],
+  c_args : c_args,
+)
+test('unit',
+  test_mod_skel_source,
+  args : [mod_skel_source_lib.full_path()],
+  env : {'LD_LIBRARY_PATH': ':'.join(sdk_lib_dirs + [sdl3_dir / 'lib'])},
+  depends : [mod_skel_source_lib],
 )
