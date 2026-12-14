@@ -86,7 +86,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 			}; name = Debug; };
-		R10000000000000000000003 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+		R10000000000000000000003 /* RelWithDebInfo */ = {isa = XCBuildConfiguration; buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "arm64 x86_64";
 				FRAMEWORK_SEARCH_PATHS = ("../../prebuilt/ass-sdl", "../../install/ass-sdl", "/Library/Frameworks");
@@ -94,7 +94,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				ONLY_ACTIVE_ARCH = NO;
 				SDKROOT = macosx;
-			}; name = Release; };
+			}; name = RelWithDebInfo; };
 		D20000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				EXECUTABLE_PREFIX = lib;
@@ -106,14 +106,9 @@
 					"$(SRCROOT)/../../ass-sdk/include/ass",
 					"$(SRCROOT)/../../ass-sdk/include/tx",
 					"$(SRCROOT)/../../ass-sdk/include/third_party",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/ass",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/tx",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/third_party",
 					"/Library/Frameworks/SDL3.framework/Headers",
 				);
 				OTHER_LDFLAGS = (
-					"-L$(SRCROOT)/../../install/ass-sdk/lib",
-					"-L$(SRCROOT)/../../prebuilt/ass-sdk/lib",
 					"-L$(SRCROOT)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
 					"-lass-engine",
 					"-lass-ui",
@@ -125,7 +120,7 @@
 				);
 				PRODUCT_NAME = "mod_skel_source";
 			}; name = Debug; };
-		R20000000000000000000003 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+		R20000000000000000000003 /* RelWithDebInfo */ = {isa = XCBuildConfiguration; buildSettings = {
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				EXECUTABLE_PREFIX = lib;
 				HEADER_SEARCH_PATHS = (
@@ -136,14 +131,9 @@
 					"$(SRCROOT)/../../ass-sdk/include/ass",
 					"$(SRCROOT)/../../ass-sdk/include/tx",
 					"$(SRCROOT)/../../ass-sdk/include/third_party",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/ass",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/tx",
-					"$(SRCROOT)/../../prebuilt/ass-sdk/include/third_party",
 					"/Library/Frameworks/SDL3.framework/Headers",
 				);
 				OTHER_LDFLAGS = (
-					"-L$(SRCROOT)/../../install/ass-sdk/lib",
-					"-L$(SRCROOT)/../../prebuilt/ass-sdk/lib",
 					"-L$(SRCROOT)/../../ass-sdk/build-mac/build/$(CONFIGURATION)",
 					"-lass-engine",
 					"-lass-ui",
@@ -154,15 +144,15 @@
 					"-Wl,-rpath,/Library/Frameworks",
 				);
 				PRODUCT_NAME = "mod_skel_source";
-			}; name = Release; };
+			}; name = RelWithDebInfo; };
 /* End XCBuildConfiguration section */
 /* Begin XCConfigurationList section */
 		L10000000000000000000003 /* Build configuration list for PBXProject "ass-mod-skel-source" */ = {
-			isa = XCConfigurationList; buildConfigurations = (D10000000000000000000003 /* Debug */, R10000000000000000000003 /* Release */);
+			isa = XCConfigurationList; buildConfigurations = (D10000000000000000000003 /* Debug */, R10000000000000000000003 /* RelWithDebInfo */);
 			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 		};
 		L20000000000000000000003 /* Build configuration list for PBXNativeTarget "mod_skel_source" */ = {
-			isa = XCConfigurationList; buildConfigurations = (D20000000000000000000003 /* Debug */, R20000000000000000000003 /* Release */);
+			isa = XCConfigurationList; buildConfigurations = (D20000000000000000000003 /* Debug */, R20000000000000000000003 /* RelWithDebInfo */);
 			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */

@@ -46,7 +46,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -54,7 +54,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)..\..\install\ass-sdk\lib;$(ProjectDir)..\..\prebuilt\ass-sdk\lib;$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
@@ -72,7 +72,7 @@
       <ConformanceMode>true</ConformanceMode>
       <CompileAs>CompileAsC</CompileAs>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\prebuilt\ass-sdk\include\ass;$(ProjectDir)..\..\prebuilt\ass-sdk\include\tx;$(ProjectDir)..\..\prebuilt\ass-sdk\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\meta;$(AssSdkDir)\include;$(AssSdkDir)\include\ass;$(AssSdkDir)\include\tx;$(AssSdkDir)\include\third_party;$(ProjectDir)..\..\install\ass-sdl\include;$(ProjectDir)..\..\ass-sdl\build-win\stage\include;$(ProjectDir)..\..\prebuilt\ass-sdl\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\meta;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -82,7 +82,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)..\..\install\ass-sdk\lib;$(ProjectDir)..\..\prebuilt\ass-sdk\lib;$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(AssSdkDir)\build-win\out\$(Configuration);$(AssSdkDir)\build-win\out\Debug;$(ProjectDir)..\..\install\ass-sdl\lib\x64;$(ProjectDir)..\..\ass-sdl\build-win\stage\lib\x64;$(ProjectDir)..\..\prebuilt\ass-sdl\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>ass-engine.lib;ass-ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
