@@ -6,7 +6,7 @@
 /download/
 /external/
 /VERSION
-/meta/version.h
+/meta/mod_version.h
 .vs/
 __pycache__/
 *.o

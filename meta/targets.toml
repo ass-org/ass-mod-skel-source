@@ -1,0 +1,15 @@
+# Shared declarative build targets for ass-mod-skel-source.
+# Consumed by meson.build (Linux) and scripts/manage_hooks.py (macOS / Windows) via load_targets().
+
+[common]
+include_dirs = [
+    "meta",
+]
+
+[targets.mod_skel_source]
+name = "mod_skel_source"
+kind = "mod"
+sources = [
+    "src/mod_main.c",
+]
+win32_resources = ["src/mod_skel_source.rc"]

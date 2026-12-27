@@ -13,9 +13,7 @@
 #
 # Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
 
-# NOTE: Meson is used exclusively for Linux builds.
-# Windows builds use MSBuild / Visual Studio (build-win/ass-mod-skel-source.sln).
-# macOS builds use native Xcode project (build-mac/ass-mod-skel-source.xcodeproj).
+# NOTE: Meson is used for Linux builds; meta/targets.toml is the single source of truth across all OSes.
 project('ass-mod-skel-source', 'c',
   version : files('VERSION'),
   default_options : [
@@ -32,7 +30,6 @@ endif
 cc = meson.get_compiler('c')
 fs = import('fs')
 
-sdk_inc = include_directories('../ass-sdk/include')
 sdk_lib_dirs = [
   meson.current_source_dir() / '../ass-sdk/build-lin/Debug',
   meson.current_source_dir() / '../ass-sdk/build-lin/RelWithDebInfo',
@@ -45,28 +42,21 @@ sdl3_dep = dependency('sdl3', required : true)
 ass_sdk_dep = dependency('ass-sdk', required : false)
 if ass_sdk_dep.found()
   sdk_deps = [ass_sdk_dep]
+  sdk_inc = []
 else
+  sdk_inc = [include_directories('../ass-sdk/include', '../ass-sdk/include/third_party')]
   ass_engine_stub = cc.find_library('ass-engine', dirs : sdk_lib_dirs, required : true)
   ass_ui_stub = cc.find_library('ass-ui', dirs : sdk_lib_dirs, required : true)
   sdk_deps = [ass_engine_stub, ass_ui_stub]
 endif
 
-# Optional bundled library template (built by manage.py setup mod-skel-source (scripts/manage_hooks.py)):
-# xyz_local_dir = meson.current_source_dir() / 'external/linux64/XYZ'
-# if not fs.is_file(xyz_local_dir / 'include/xyz.h')
-#   error('Missing bundled libXYZ in external/linux64/XYZ. Run: ../ass/manage.py setup mod-skel-source')
-# endif
-# xyz_lib = cc.find_library('XYZ', dirs : [xyz_local_dir / 'lib'], required : true)
-# xyz_dep = declare_dependency(
-#   include_directories : include_directories('external/linux64/XYZ/include'),
-#   dependencies : [xyz_lib],
-# )
+_manage_py = '../ass/manage.py'
+sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'mod_skel_source', 'linux', check: true).stdout().strip().split('\n'))
 
 deps = sdk_deps + [sdl3_dep]
 c_args = []
-sources = files('src/mod_main.c')
 
-mod_inc_dirs = [sdk_inc, include_directories('meta')]
+mod_inc_dirs = [include_directories('meta')] + sdk_inc
 if fs.is_dir('include')
   mod_inc_dirs += [include_directories('include')]
 endif

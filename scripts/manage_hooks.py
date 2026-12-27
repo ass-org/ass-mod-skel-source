@@ -16,11 +16,10 @@
 
 from pathlib import Path
 
-from manage_lib.ass.mods import stage_mod_package
+from manage_lib.ass.mods import configure_mod_project, stage_mod_package
 from manage_lib.ass.shaders import ensure_build_shader_compiler, stage_mod_shaders
 from manage_lib.builders.build_helpers import (
     build_output_dir,
-    configure_native_project,
     doctor_native_project,
     find_built_artifact,
     get_project_install_dir,
@@ -39,8 +38,7 @@ def do_setup(context, proj, proj_dir: Path) -> None:
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
-    # Generates VERSION + meta/version.h on all OSes; runs Meson on Linux (Win/macOS use committed ide/ projects).
-    configure_native_project(context, proj, proj_dir, [])
+    configure_mod_project(context, proj, proj_dir)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:

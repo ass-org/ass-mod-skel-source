@@ -17,7 +17,7 @@
  * Copyright 2026 PUT HERE A NAME AND EMAIL
  */
 
-#include "ass_sdk.h"
+#include "ass/ass_sdk.h"
 #include "version.h"
 
 ASS_MOD_API int ass_mod_api_version(void)
