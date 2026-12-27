@@ -18,16 +18,16 @@
  */
 
 #include "ass/ass_sdk.h"
-#include "version.h"
+#include "mod_version.h"
 
-ASS_MOD_API int ass_mod_api_version(void)
+ASS_MOD_API uint32_t ass_mod_get_version(void)
 {
-    return ASS_SDK_API_VERSION;
+    return ASS_VERSION_NUM(ASS_MOD_VERSION_MAJOR, ASS_MOD_VERSION_MINOR, ASS_MOD_VERSION_PATCH);
 }
 
-ASS_MOD_API const char* ass_mod_version(void)
+ASS_MOD_API uint32_t ass_mod_get_abi_version(void)
 {
-    return ASS_VERSION_STRING;
+    return ASS_SDK_ABI_VERSION;
 }
 
 ASS_MOD_API uint32_t ass_mod_init(ecs_world_t* world, ecs_entity_t mod_entity, const char* mod_dir)
@@ -37,7 +37,7 @@ ASS_MOD_API uint32_t ass_mod_init(ecs_world_t* world, ecs_entity_t mod_entity, c
     app_warn(
         "[mod_skel_source] %s (ver=%s, dir=%s)",
         _("Skeleton source mod initialized"),
-        ASS_VERSION_STRING,
+        ASS_MOD_VERSION_STRING,
         (mod_dir && mod_dir[0]) ? mod_dir : "(none)"
     );
     return ASS_MOD_SUCCESS;
